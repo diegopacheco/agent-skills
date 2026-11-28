@@ -1,7 +1,7 @@
 # rust stack
 
 ## Stack
-* Rust 1.99.x, edition 2024
+* Rust 1.100.1, edition 2024
 * Tokio
 * Async code, functions return `Result`
 * Traits and modular code
