@@ -1,13 +1,13 @@
 ---
 name: stacks-skill
-description: Predefined technology stacks (java, scala, kotlin, ts, nodejs, rust, go, python). Use when the user mentions a stack by name such as "java stack", "java-stack", "rust stack", "rs stack", "ts-stack", "python stack", or asks to create a project, service or app with one of these stacks. If the user asks for a stack but it is not clear which one, ask the user to choose from the list.
+description: Predefined technology stacks (java, scala, kotlin, ts, nodejs, rust, go, python, c, cpp, swift). Use when the user mentions a stack by name such as "java stack", "java-stack", "rust stack", "rs stack", "ts-stack", "python stack", "c stack", "cpp stack", "c++ stack", "swift stack", or asks to create a project, service or app with one of these stacks. If the user asks for a stack but it is not clear which one, ask the user to choose from the list.
 allowed-tools: [Bash, Read, Write, Edit, AskUserQuestion]
 ---
 
 ## How to pick a stack
 * The user refers to a stack as `<name> stack`, `<name>-stack`, `<name>_stack` or just `<name>` in the context of creating a project.
-* Valid names: `java`, `scala`, `kotlin`, `ts`, `nodejs`, `rust`, `go`, `python`.
-* Aliases: `typescript`, `react`, `bun` -> `ts`. `node`, `express` -> `nodejs`. `golang` -> `go`. `py` -> `python`. `kt` -> `kotlin`. `rs` -> `rust`.
+* Valid names: `java`, `scala`, `kotlin`, `ts`, `nodejs`, `rust`, `go`, `python`, `c`, `cpp`, `swift`.
+* Aliases: `typescript`, `react`, `bun` -> `ts`. `node`, `express` -> `nodejs`. `golang` -> `go`. `py` -> `python`. `kt` -> `kotlin`. `rs` -> `rust`. `c++`, `cxx` -> `cpp`. `ios`, `swiftui` -> `swift`.
 * If the stack is not clear, or more than one could fit, ask the user with AskUserQuestion and show the stacks as options. Never guess.
 * Use exactly the stack chosen. Do not add libraries or tools outside the stack unless the user asks.
 * If a version listed in a stack file is not available, stop and tell the user, then use the latest stable version only after the user agrees.
@@ -25,6 +25,9 @@ Once the stack is known, read only its file before writing any code. Do not load
 | `rust` | [stacks/rust.md](stacks/rust.md) |
 | `go` | [stacks/go.md](stacks/go.md) |
 | `python` | [stacks/python.md](stacks/python.md) |
+| `c` | [stacks/c.md](stacks/c.md) |
+| `cpp` | [stacks/cpp.md](stacks/cpp.md) |
+| `swift` | [stacks/swift.md](stacks/swift.md) |
 
 Each stack file has the versions, the idiomatic way to write that language, how the principles below apply to it, and bad vs good code samples. Write code that looks like the good samples.
 

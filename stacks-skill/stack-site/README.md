@@ -89,7 +89,7 @@ The rust stack rendered. On the left you switch stacks. On the right is the tabl
 
 ### Bad vs Good
 ![bad vs good](printscreens/bad-vs-good.png)
-Each sample shows the wrong code with a red BAD badge and the right code with a green GOOD badge. Every code block has syntax colors for java, kotlin, scala, rust, go, python, ts, tsx and bash, line numbers and a copy button.
+Each sample shows the wrong code with a red BAD badge and the right code with a green GOOD badge. Every code block has syntax colors for java, kotlin, scala, rust, go, python, c, cpp, swift, ts, tsx and bash, line numbers and a copy button.
 
 ### Markdown source
 ![markdown source](printscreens/markdown-source.png)

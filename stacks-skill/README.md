@@ -23,6 +23,9 @@ A skill with a fixed set of technology stacks. Name one, such as `java stack` or
 | `rust` (`rs`) | Rust 1.100.1 edition 2024, Tokio, async functions that return `Result`, traits, modular code, release mode for the finished app and all scripts, no debug leftovers |
 | `go` | Go 1.26.x, proper types, modular packages |
 | `python` | Python 3.15.x, uv, ty, Granian, type hints, modular code, tests |
+| `c` | C23, Clang 23.x or GCC 16.x, CMake 4.4.x presets, Ninja, libcurl, libpq, CTest, sanitizers, release builds |
+| `cpp` (`c++`) | C++26, Clang 23.x or GCC 16.x, CMake 4.4.x presets, Ninja, cpp-httplib, nlohmann/json, libpqxx, GoogleTest, `std::expected`, RAII, release builds |
+| `swift` | Swift 6.4, Swift 6 language mode, Xcode 27.x, SwiftUI, Observation, SwiftData, URLSession async/await, os Logger, Swift Testing, release builds |
 
 ## Features
 
@@ -32,7 +35,7 @@ A skill with a fixed set of technology stacks. Name one, such as `java stack` or
 * Shared rules: modular code, proper types, no comments, few libraries and tests for every stack.
 * Principles: separation of concerns, DRY and interfaces at the boundaries.
 * Centralization rules: one logger, one REST client, one config, one error mapper, one DB pool, one clock. If the codebase has one, every call site must use it.
-* Bad vs good samples: 13 to 15 per language, showing idiomatic code.
+* Bad vs good samples: 13 to 16 per language, showing idiomatic code.
 
 ## Install
 

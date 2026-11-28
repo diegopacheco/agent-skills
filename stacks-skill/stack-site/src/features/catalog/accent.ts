@@ -7,6 +7,9 @@ const ACCENTS: Readonly<Record<string, string>> = {
   rust: "#b7410e",
   go: "#00add8",
   python: "#3776ab",
+  c: "#5c6bc0",
+  cpp: "#00599c",
+  swift: "#f05138",
 };
 
 export function accentOf(id: string): string {

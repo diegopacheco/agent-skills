@@ -27,6 +27,10 @@ describe("highlight", () => {
       ts: "const a = 1",
       tsx: "const a = <B />",
       bash: "if true; then echo; fi",
+      c: "static int a(void) { return 0; }",
+      cpp: "constexpr auto a = 1;",
+      swift: "func a() async throws {}",
+      cmake: "if(WIN32) endif()",
     };
     for (const [lang, code] of Object.entries(samples)) {
       expect(highlight(code, lang).some((t) => t.kind === "keyword")).toBe(true);

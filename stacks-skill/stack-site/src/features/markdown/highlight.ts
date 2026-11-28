@@ -75,6 +75,30 @@ const grammars: Readonly<Record<string, Grammar>> = {
     ),
     literals: words("True False None self cls"),
   },
+  c: {
+    comment: C_COMMENT,
+    string: [DOUBLE, CHAR].join("|"),
+    keywords: words(
+      "alignas alignof auto break case const constexpr continue default do else enum extern for goto if inline register restrict return sizeof static static_assert struct switch thread_local typedef typeof union volatile while bool char double float int long short signed unsigned void",
+    ),
+    literals: words("true false nullptr NULL"),
+  },
+  cpp: {
+    comment: C_COMMENT,
+    string: [DOUBLE, CHAR].join("|"),
+    keywords: words(
+      "alignas alignof auto break case catch class concept const consteval constexpr constinit continue co_await co_return co_yield decltype default delete do else enum explicit export extern final for friend if import inline module mutable namespace new noexcept operator override private protected public requires return sizeof static static_assert struct switch template thread_local throw try typedef typename union using virtual volatile while bool char double float int long short signed unsigned void",
+    ),
+    literals: words("true false nullptr this"),
+  },
+  swift: {
+    comment: C_COMMENT,
+    string: [TRIPLE, DOUBLE].join("|"),
+    keywords: words(
+      "actor any as async await break case catch class continue default defer do else enum extension fileprivate final for func guard if import in init inout internal is let nonisolated open private protocol public repeat rethrows return some static struct subscript switch throw throws try typealias var where while",
+    ),
+    literals: words("true false nil self Self super"),
+  },
   ts: { comment: C_COMMENT, string: [DOUBLE, SINGLE, BACKTICK].join("|"), keywords: TS_KEYWORDS, literals: TS_LITERALS },
   bash: {
     comment: String.raw`(?<![\w$\{])#[^\n]*`,
@@ -92,9 +116,15 @@ const aliases: Readonly<Record<string, string>> = {
   kt: "kotlin",
   rs: "rust",
   py: "python",
+  h: "c",
+  "c++": "cpp",
+  cxx: "cpp",
+  cc: "cpp",
+  hpp: "cpp",
   sh: "bash",
   shell: "bash",
   zsh: "bash",
+  cmake: "bash",
 };
 
 const grammarFor = (lang: string): Grammar | undefined => grammars[aliases[lang] ?? lang];
