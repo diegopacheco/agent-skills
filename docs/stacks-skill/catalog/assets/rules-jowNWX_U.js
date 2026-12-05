@@ -1,0 +1,1 @@
+import{i as e,r as t}from"./index-DHAkaU9D.js";import{b as n,i as r}from"./source-DrvopCcR.js";var i=n();function a(){let n=t.useSearch().view??`rendered`;return(0,i.jsx)(e,{stack:r,view:n,from:`/rules`})}export{a as component};

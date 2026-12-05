@@ -8,6 +8,11 @@ Load this file together with the stack file when the user builds something peopl
 * Progressive disclosure: do not make everyone pay for features only a few people need. Show the 2 or 3 fields most people need, and put the rest behind an "Advanced" toggle or a next step.
 * Information scent: people click what looks closest to their goal, not what you meant. Label links, buttons and menu items with the user's goal ("Returns & refunds", "Pricing"), never vague words ("Solutions", "Resources", "Click here").
 * Vacuously true: "all passed" means nothing until you know how many there were. `test-all.sh` prints the number of tests that ran and fails when it is 0. In the UI, an empty list says "No orders yet", never "All orders are valid".
+* Coyote time: build for how people really behave, not for what the rules say. Tap targets are at least 44px. Destructive actions show an undo for a few seconds instead of an "are you sure" dialog. Search accepts typos.
+* Hitstop: a short pause at the right moment makes an action feel like it mattered. Give a short, clear feedback moment only to events that matter, like a payment going through or a real error. Everything else stays quiet.
+* Graceful degradation: when something fails, fail a little, not completely. When one widget's API fails, hide or replace that widget and keep the rest of the page working. Never fail the whole page.
+* Peak-end: people remember a flow by its best moment and how it ended. The success screen at the end of a key flow, such as checkout or setup, says what happened and what comes next. No bare "Saved."
+* Default effect: most people keep whatever is already selected, so the default is the decision. Defaults are safe for the user: emails, tracking and sharing are opt-in.
 
 ## Visual design principles
 * Visual hierarchy: if everything is loud, nothing is. Each screen has one headline and one primary button, and everything else is quieter.

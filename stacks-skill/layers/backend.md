@@ -150,6 +150,12 @@ rules:
 * When a dependency keeps failing, stop calling it for a while (circuit breaker) and answer `503` fast.
 * Graceful shutdown: on `SIGTERM` stop taking new requests, finish the ones in flight, close the pool, then exit.
 * Database writes that also publish an event use the outbox pattern: write the event in the same transaction, publish it after commit.
+* Little's Law: slow means full. Requests in flight equal arrival rate times latency (200 req/s at 500 ms is 100 in flight). Size connection pools and worker queues from that number, and keep every queue bounded. A full queue rejects fast with `503`, it does not grow.
+* Metastable failure: retries can keep an outage going after its cause is gone. Each client has a retry budget (at most 10% extra calls), only one layer retries, and a service over capacity sheds load with `503` and `Retry-After` before it falls over.
+* Graceful degradation: lose a feature, not the whole call. When a non-essential dependency is down, the response leaves that part out and still returns `200`. Only a required dependency being down returns `503`.
+* Linearizability: once a write is confirmed, every reader sees it. Money, stock and seat bookings read and write the primary database in a transaction. Counters, feeds and search can lag, and the contract says which fields can be stale.
+* Deadlock freedom: if waiting can form a circle, one day it will. Lock rows in a fixed order (by id), keep transactions short, and set a lock timeout on every database transaction.
+* Invariants: say what must never break. The service layer checks business rules, such as the order total equals the sum of its items, after every change, and rejects the change with `422` when a rule breaks.
 
 ## Persistence
 * Schema changes go through versioned migrations in the repository. No manual changes to the database.
