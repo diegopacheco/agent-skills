@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" font-family="Caveat, 'Comic Sans MS', cursive" fill="#222">
+<defs>
+<style>@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500&amp;display=swap');</style>
+<filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+<marker id="tip" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11" fill="none" stroke="#333" stroke-width="2"/></marker>
+</defs>
+<rect width="1000" height="420" fill="#fffdf7"/>
+<rect x="20" y="170" width="250" height="80" rx="14" fill="#ffe8b3" stroke="#333" stroke-width="2.5" filter="url(#wobble)"/>
+<text x="145" y="204" text-anchor="middle" font-size="24">install.sh</text>
+<text x="145" y="232" text-anchor="middle" font-size="19" fill="#555">claude | codex | agy | all</text>
+<rect x="360" y="30" width="280" height="80" rx="14" fill="#cfe8ff" stroke="#333" stroke-width="2.5" filter="url(#wobble)"/>
+<text x="500" y="64" text-anchor="middle" font-size="24">Claude</text>
+<text x="500" y="92" text-anchor="middle" font-size="19" fill="#555">skills folder + CLAUDE.md</text>
+<rect x="360" y="170" width="280" height="80" rx="14" fill="#d6f5d6" stroke="#333" stroke-width="2.5" filter="url(#wobble)"/>
+<text x="500" y="204" text-anchor="middle" font-size="24">Codex</text>
+<text x="500" y="232" text-anchor="middle" font-size="19" fill="#555">skills folder + AGENTS.md</text>
+<rect x="360" y="310" width="280" height="80" rx="14" fill="#f5d6f0" stroke="#333" stroke-width="2.5" filter="url(#wobble)"/>
+<text x="500" y="344" text-anchor="middle" font-size="24">Antigravity</text>
+<text x="500" y="372" text-anchor="middle" font-size="19" fill="#555">skills folder + GEMINI.md</text>
+<rect x="730" y="170" width="250" height="80" rx="14" fill="#ffd9d0" stroke="#333" stroke-width="2.5" filter="url(#wobble)"/>
+<text x="855" y="204" text-anchor="middle" font-size="24">Every session</text>
+<text x="855" y="232" text-anchor="middle" font-size="19" fill="#555">rule line, then SKILL.md</text>
+<path d="M274 190 Q314 127 354 80" stroke="#333" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<path d="M274 210 Q314 202 354 210" stroke="#333" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<path d="M274 230 Q314 277 354 340" stroke="#333" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<path d="M644 80 Q684 127 724 190" stroke="#333" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<path d="M644 210 Q684 202 724 210" stroke="#333" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<path d="M644 340 Q684 277 724 230" stroke="#333" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+</svg>
