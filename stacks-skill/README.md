@@ -38,7 +38,7 @@ A skill with a fixed set of technology stacks. Name one, such as `java stack` or
 * Centralization rules: one logger, one REST client, one config, one error mapper, one DB pool, one clock. If the codebase has one, every call site must use it.
 * Bad vs good samples: 13 to 16 per language, showing idiomatic code.
 * Backend layer: for any stack, contracts are written first in `openapi.yml`, follow SOA principles and REST design (resources, status codes, Problem Details errors, cursor pagination, idempotency keys, ETags, additive versioning), plus security, reliability, persistence, operations and backend test rules. `openapi.yml` is linted on every build with Redocly CLI and a `redocly.yaml` that turns those rules into lint errors.
-* Frontend layer: for any UI stack (`ts`, `swift` or others), perceived latency, optimistic UI, progressive disclosure, information scent and vacuously true, with bad vs good samples.
+* Frontend layer: for any UI stack (`ts`, `swift` or others), perceived latency with skeleton screens, optimistic UI, progressive disclosure, information scent and vacuously true, plus 11 visual design principles (visual hierarchy, whitespace, 8-point grid, type scale, one accent colour, contrast ratio, optical alignment, empty state, micro-interaction, affordance and restraint), with 8 bad vs good samples.
 
 ## Install
 

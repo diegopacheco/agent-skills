@@ -1,0 +1,1 @@
+import{i as e,n as t}from"./index-CAmBhALa.js";import{b as n}from"./source-CyJw4EQQ.js";var r=n();function i(){let n=t.useLoaderData(),i=t.useSearch().view??`rendered`;return(0,r.jsx)(e,{stack:n,view:i,from:`/layers/$layerId`})}export{i as component};
