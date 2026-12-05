@@ -10,6 +10,7 @@ A skill with a fixed set of technology stacks. Name one, such as `java stack` or
 4. It reads only that stack's file in `stacks/` (progressive disclosure), with the idiomatic way to write the language, the principles, the centralization rules and bad vs good code samples.
 5. It builds with only that stack's tools and versions, keeping the code modular and typed, with no comments and with tests.
 6. If a listed version is not available, it stops and asks before using another one.
+7. If you are building a backend, it also reads `layers/backend.md`: contract first with `openapi.yml` linted by Redocly, SOA principles and REST design rules. If you are building a UI, it also reads `layers/frontend.md` with the frontend UX principles.
 
 ## Stacks
 
@@ -36,6 +37,8 @@ A skill with a fixed set of technology stacks. Name one, such as `java stack` or
 * Principles: separation of concerns, DRY and interfaces at the boundaries.
 * Centralization rules: one logger, one REST client, one config, one error mapper, one DB pool, one clock. If the codebase has one, every call site must use it.
 * Bad vs good samples: 13 to 16 per language, showing idiomatic code.
+* Backend layer: for any stack, contracts are written first in `openapi.yml`, follow SOA principles and REST design (resources, status codes, Problem Details errors, cursor pagination, idempotency keys, ETags, additive versioning), plus security, reliability, persistence, operations and backend test rules. `openapi.yml` is linted on every build with Redocly CLI and a `redocly.yaml` that turns those rules into lint errors.
+* Frontend layer: for any UI stack (`ts`, `swift` or others), perceived latency, optimistic UI, progressive disclosure, information scent and vacuously true, with bad vs good samples.
 
 ## Install
 
@@ -61,6 +64,8 @@ Installs to and removes from `~/.claude/skills/stacks-skill` and `~/.codex/skill
 
 - `SKILL.md`: how to pick a stack, shared rules, principles, centralization rules
 - `stacks/<lang>.md`: one file per stack with versions, idioms and bad vs good samples
+- `layers/backend.md`: backend rules loaded with any stack when building a service
+- `layers/frontend.md`: frontend UX rules loaded with any stack when building a UI
 - `install.sh`: installs the skill for Claude Code, Codex or both
 - `uninstall.sh`: removes the skill from Claude Code, Codex or both
 - `stack-site/`: local catalog site to browse and search the stacks, not installed with the skill (see `stack-site/README.md`)

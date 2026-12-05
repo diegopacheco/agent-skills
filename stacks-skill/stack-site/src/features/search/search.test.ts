@@ -42,6 +42,19 @@ describe("search", () => {
   });
 });
 
+describe("search with layers", () => {
+  const docs = [...stacks, ...buildCatalog({ "backend.md": "# backend layer\n\n## REST design\nUse plural nouns and Problem Details errors.\n" }, "layer")];
+
+  test("a layer hit carries its kind so the result links to the layer page, not a missing stack page", () => {
+    const [hit] = search(docs, "problem details");
+    expect(hit).toMatchObject({ stackId: "backend", kind: "layer", sectionId: "rest-design" });
+  });
+
+  test("stack hits stay stacks when layers are searched together", () => {
+    expect(search(docs, "slog").map((h) => h.kind)).toEqual(["stack"]);
+  });
+});
+
 describe("snippet", () => {
   test("snippet is body text only so the title is not shown twice", () => {
     const [hit] = search(stacks, "errors");

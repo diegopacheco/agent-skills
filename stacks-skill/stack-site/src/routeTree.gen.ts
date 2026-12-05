@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as RulesRouteImport } from './routes/rules'
+import { Route as LayersLayerIdRouteImport } from './routes/layers.$layerId'
 import { Route as StacksStackIdRouteImport } from './routes/stacks.$stackId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const RulesRoute = RulesRouteImport.update({
   path: '/rules',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LayersLayerIdRoute = LayersLayerIdRouteImport.update({
+  id: '/layers/$layerId',
+  path: '/layers/$layerId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StacksStackIdRoute = StacksStackIdRouteImport.update({
   id: '/stacks/$stackId',
   path: '/stacks/$stackId',
@@ -32,30 +38,34 @@ const StacksStackIdRoute = StacksStackIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/rules': typeof RulesRoute
+  '/layers/$layerId': typeof LayersLayerIdRoute
   '/stacks/$stackId': typeof StacksStackIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/rules': typeof RulesRoute
+  '/layers/$layerId': typeof LayersLayerIdRoute
   '/stacks/$stackId': typeof StacksStackIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/rules': typeof RulesRoute
+  '/layers/$layerId': typeof LayersLayerIdRoute
   '/stacks/$stackId': typeof StacksStackIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/rules' | '/stacks/$stackId'
+  fullPaths: '/' | '/rules' | '/layers/$layerId' | '/stacks/$stackId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/rules' | '/stacks/$stackId'
-  id: '__root__' | '/' | '/rules' | '/stacks/$stackId'
+  to: '/' | '/rules' | '/layers/$layerId' | '/stacks/$stackId'
+  id: '__root__' | '/' | '/rules' | '/layers/$layerId' | '/stacks/$stackId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   RulesRoute: typeof RulesRoute
+  LayersLayerIdRoute: typeof LayersLayerIdRoute
   StacksStackIdRoute: typeof StacksStackIdRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RulesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/layers/$layerId': {
+      id: '/layers/$layerId'
+      path: '/layers/$layerId'
+      fullPath: '/layers/$layerId'
+      preLoaderRoute: typeof LayersLayerIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/stacks/$stackId': {
       id: '/stacks/$stackId'
       path: '/stacks/$stackId'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   RulesRoute: RulesRoute,
+  LayersLayerIdRoute: LayersLayerIdRoute,
   StacksStackIdRoute: StacksStackIdRoute,
 }
 export const routeTree = rootRouteImport

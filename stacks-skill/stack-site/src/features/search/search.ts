@@ -1,16 +1,17 @@
 import { plainText } from "../markdown/inline";
 import type { Block } from "../markdown/types";
-import type { Stack } from "../catalog/types";
+import type { DocKind, Stack } from "../catalog/types";
 
 export type Hit = {
   readonly stackId: string;
+  readonly kind: DocKind;
   readonly sectionId: string;
   readonly sectionTitle: string;
   readonly snippet: string;
   readonly score: number;
 };
 
-type Chunk = { readonly stackId: string; readonly sectionId: string; readonly title: string; readonly text: string };
+type Chunk = { readonly stackId: string; readonly kind: DocKind; readonly sectionId: string; readonly title: string; readonly text: string };
 
 const SNIPPET_RADIUS = 70;
 
@@ -41,7 +42,7 @@ export function chunk(stack: Stack): readonly Chunk[] {
   let title = stack.title;
   let text: string[] = [];
   const flush = () => {
-    if (text.some((t) => t !== "")) chunks.push({ stackId: stack.id, sectionId, title, text: text.join("\n") });
+    if (text.some((t) => t !== "")) chunks.push({ stackId: stack.id, kind: stack.kind, sectionId, title, text: text.join("\n") });
   };
   for (const block of stack.doc.blocks) {
     if (block.kind === "heading" && block.level >= 2 && block.level <= 3) {
@@ -90,7 +91,7 @@ export function search(stacks: readonly Stack[], query: string): readonly Hit[] 
       if (!wanted.every((t) => text.includes(t) || title.includes(t) || c.stackId === t)) return [];
       const score = wanted.reduce((s, t) => s + count(text, t) + (title.includes(t) ? 10 : 0) + (c.stackId === t ? 5 : 0), 0);
       const first = wanted.find((t) => text.includes(t)) ?? wanted[0] ?? "";
-      return [{ stackId: c.stackId, sectionId: c.sectionId, sectionTitle: c.title, snippet: snippet(c.text, first), score }];
+      return [{ stackId: c.stackId, kind: c.kind, sectionId: c.sectionId, sectionTitle: c.title, snippet: snippet(c.text, first), score }];
     })
     .sort((a, b) => b.score - a.score);
 }

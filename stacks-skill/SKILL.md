@@ -31,6 +31,17 @@ Once the stack is known, read only its file before writing any code. Do not load
 
 Each stack file has the versions, the idiomatic way to write that language, how the principles below apply to it, and bad vs good code samples. Write code that looks like the good samples.
 
+## Layers
+Layers are rules that apply on top of any stack. Load a layer together with the stack file when the work matches it.
+
+| Layer | Load when | File |
+|---|---|---|
+| `backend` | the user builds a REST API, a service, a microservice or the server side of a fullstack app | [layers/backend.md](layers/backend.md) |
+| `frontend` | the user builds a web, mobile or desktop UI, or the client side of a fullstack app | [layers/frontend.md](layers/frontend.md) |
+
+* If the work is a backend, read the backend layer before writing the contract or any code. If it has a UI, read the frontend layer before writing any screen. A fullstack app loads both.
+* When the stack file and a layer disagree on how the service behaves on the wire, the layer wins. On how to write the language, the stack file wins.
+
 ## Rules for every stack
 * Modular code: small modules or packages with one responsibility each.
 * Proper types: no `any`, no raw types, no untyped maps standing in for domain objects.

@@ -29,6 +29,7 @@ install_skill() {
   mkdir -p "$dest"
   cp "$ROOT/SKILL.md" "$dest/"
   cp -R "$ROOT/stacks" "$dest/"
+  cp -R "$ROOT/layers" "$dest/"
   echo "installed $NAME to $dest"
 }
 

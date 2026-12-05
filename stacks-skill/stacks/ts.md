@@ -35,14 +35,6 @@
 * Errors: one `ApiError` class and one error boundary per route.
 * Query client: one `QueryClient` created at the app root.
 
-## Frontend UX principles
-Apply these when the TypeScript project is a frontend app.
-* Perceived latency: people judge speed with their eyes, not with a stopwatch. Never show a blank screen with a spinner. Render the layout at once, use skeletons shaped like the real content while TanStack Query loads, and show progress for anything over 1 second.
-* Optimistic UI: do not make people wait for an answer you can safely guess. For likes, toggles, reorders and sent messages, update the TanStack Query cache in `onMutate`, roll back in `onError` and tell the user, then invalidate in `onSettled`. Do not use it for payments or anything that cannot be undone.
-* Progressive disclosure: do not make everyone pay for features only a few people need. Show the 2 or 3 fields most people need, and put the rest behind an "Advanced" toggle or a next step.
-* Information scent: people click what looks closest to their goal, not what you meant. Label links, buttons and menu items with the user's goal ("Returns & refunds", "Pricing"), never vague words ("Solutions", "Resources", "Click here").
-* Vacuously true: "all passed" means nothing until you know how many there were. `test-all.sh` prints the number of tests that ran and fails when it is 0. In the UI, an empty list says "No orders yet", never "All orders are valid".
-
 ## Bad vs Good
 
 ### 1. any

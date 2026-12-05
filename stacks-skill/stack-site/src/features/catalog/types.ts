@@ -6,8 +6,11 @@ export type Section = {
   readonly level: number;
 };
 
+export type DocKind = "stack" | "layer" | "skill";
+
 export type Stack = {
   readonly id: string;
+  readonly kind: DocKind;
   readonly title: string;
   readonly source: string;
   readonly doc: Document;

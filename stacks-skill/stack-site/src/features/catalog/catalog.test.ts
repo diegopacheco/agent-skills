@@ -45,6 +45,15 @@ describe("buildCatalog", () => {
     expect(rust?.title).toBe("rust stack");
   });
 
+  test("files default to stacks so the stack routes and cards keep working", () => {
+    expect(rust?.kind).toBe("stack");
+  });
+
+  test("layer files are tagged as layers so links and search results open the layer route", () => {
+    const [backend] = buildCatalog({ "../layers/backend.md": "# backend layer\n\n## REST design\n* plural nouns\n" }, "layer");
+    expect(backend).toMatchObject({ id: "backend", kind: "layer", title: "backend layer", tools: [] });
+  });
+
   test("a file without a Stack section has no tools and no samples", () => {
     const go = buildCatalog({ "go.md": "# go stack\n" })[0];
     expect(go?.tools).toEqual([]);

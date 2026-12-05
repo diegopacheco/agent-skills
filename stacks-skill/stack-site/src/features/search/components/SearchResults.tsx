@@ -1,17 +1,37 @@
 import { Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 import { accentOf } from "../../catalog/accent";
-import { stacks } from "../../catalog/source";
-import { search, terms } from "../search";
+import { layers, stacks } from "../../catalog/source";
+import { type Hit, search, terms } from "../search";
 import { Highlight } from "./Highlight";
 
 const LIMIT = 60;
 
 type SearchResultsProps = { readonly query: string };
 
+type HitLinkProps = { readonly hit: Hit; readonly children: ReactNode };
+
+function HitLink({ hit, children }: HitLinkProps) {
+  const style = { "--accent": accentOf(hit.stackId) };
+  if (hit.kind === "layer") {
+    return (
+      <Link to="/layers/$layerId" params={{ layerId: hit.stackId }} hash={hit.sectionId} className="hit" style={style}>
+        {children}
+      </Link>
+    );
+  }
+  return (
+    <Link to="/stacks/$stackId" params={{ stackId: hit.stackId }} hash={hit.sectionId} className="hit" style={style}>
+      {children}
+    </Link>
+  );
+}
+
 export function SearchResults({ query }: SearchResultsProps) {
-  const hits = search(stacks, query);
+  const docs = [...stacks, ...layers];
+  const hits = search(docs, query);
   const wanted = terms(query);
-  const perStack = stacks.map((s) => ({ id: s.id, count: hits.filter((h) => h.stackId === s.id).length })).filter((s) => s.count > 0);
+  const perStack = docs.map((s) => ({ id: s.id, count: hits.filter((h) => h.stackId === s.id).length })).filter((s) => s.count > 0);
   return (
     <section className="results">
       <div className="results-head">
@@ -28,16 +48,9 @@ export function SearchResults({ query }: SearchResultsProps) {
       </div>
       {hits.length === 0 && <p className="muted">Nothing found. Try a stack name, a tool or a rule such as logging, http client or immutability.</p>}
       {hits.slice(0, LIMIT).map((hit) => (
-        <Link
-          key={`${hit.stackId}-${hit.sectionId}`}
-          to="/stacks/$stackId"
-          params={{ stackId: hit.stackId }}
-          hash={hit.sectionId}
-          className="hit"
-          style={{ "--accent": accentOf(hit.stackId) }}
-        >
+        <HitLink key={`${hit.stackId}-${hit.sectionId}`} hit={hit}>
           <div className="hit-head">
-            <span className="chip">{hit.stackId}</span>
+            <span className="chip">{hit.kind === "layer" ? `${hit.stackId} layer` : hit.stackId}</span>
             <strong>
               <Highlight text={hit.sectionTitle} terms={wanted} />
             </strong>
@@ -45,7 +58,7 @@ export function SearchResults({ query }: SearchResultsProps) {
           <p>
             <Highlight text={hit.snippet} terms={wanted} />
           </p>
-        </Link>
+        </HitLink>
       ))}
     </section>
   );

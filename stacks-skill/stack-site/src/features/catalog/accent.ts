@@ -10,6 +10,8 @@ const ACCENTS: Readonly<Record<string, string>> = {
   c: "#5c6bc0",
   cpp: "#00599c",
   swift: "#f05138",
+  backend: "#0f766e",
+  frontend: "#db2777",
 };
 
 export function accentOf(id: string): string {

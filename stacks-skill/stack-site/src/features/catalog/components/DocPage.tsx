@@ -11,7 +11,7 @@ export type View = "rendered" | "source";
 type DocPageProps = {
   readonly stack: Stack;
   readonly view: View;
-  readonly from: "/stacks/$stackId" | "/rules";
+  readonly from: "/stacks/$stackId" | "/layers/$layerId" | "/rules";
 };
 
 export function DocPage({ stack, view, from }: DocPageProps) {

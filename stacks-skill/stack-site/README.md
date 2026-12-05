@@ -1,18 +1,18 @@
 # stack-site
 
-A local catalog to browse the stacks of `stacks-skill`. Pick a stack, read its markdown rendered or raw, and search across every stack, the rules and the bad vs good samples.
+A local catalog to browse the stacks and layers of `stacks-skill`. Pick a stack or a layer, read its markdown rendered or raw, and search across every stack, every layer, the rules and the bad vs good samples.
 
 Published at https://diegopacheco.github.io/agent-skills/stacks-skill/catalog/
 
-It is only for viewing. `install.sh` copies `SKILL.md` and `stacks/` only, so `stack-site/` is never installed with the skill.
+It is only for viewing. `install.sh` copies `SKILL.md`, `stacks/` and `layers/` only, so `stack-site/` is never installed with the skill.
 
 ## How it Works
 
-1. Vite reads `../stacks/*.md` and `../SKILL.md` as raw text with `import.meta.glob`. Nothing is copied, and editing a stack file reloads the page.
+1. Vite reads `../stacks/*.md`, `../layers/*.md` and `../SKILL.md` as raw text with `import.meta.glob`. Nothing is copied, and editing a stack file reloads the page.
 2. A small markdown parser turns each file into typed blocks: headings, paragraphs, lists, tables and code.
 3. A `Bad` or `Good` line before a code fence tags the code that follows it, so the samples render with red and green badges.
 4. The catalog reads each file's `## Stack` list for the card tools, counts the `###` entries under `## Bad vs Good`, and builds the table of contents.
-5. Search splits every file into sections at the h2 and h3 headings. Every term must match, and title matches rank first. Each result links to its section.
+5. Search splits every stack and layer file into sections at the h2 and h3 headings. Every term must match, and title matches rank first. Each result links to its section.
 
 ## Architecture
 
@@ -23,7 +23,8 @@ It is only for viewing. `install.sh` copies `SKILL.md` and `stacks/` only, so `s
 * Catalog grid: one card per stack with its language logo, its tools, versions and sample count, so you can compare stacks at a glance.
 * Rendered view: the language logo, headings, tables, lists and code with syntax colors, line numbers and copy buttons, and Bad vs Good samples marked in red and green.
 * Markdown view: the raw file with line numbers, so you see exactly what the agent reads.
-* Search: searches every stack at once, highlights matches, counts hits per stack and jumps to the section. Press `/` to focus it.
+* Layers: `backend` and `frontend` get their own cards, sidebar entries and pages, and the rules page links to them.
+* Search: searches every stack and layer at once, highlights matches, counts hits per stack and jumps to the section. Press `/` to focus it.
 * Rules page: `SKILL.md` rendered, with its stack table linking to each stack page.
 * Sidebar and table of contents: switch stacks and jump to sections without scrolling.
 * Live: editing a file in `stacks/` updates the open page.
@@ -50,6 +51,8 @@ Routes use hash history, so the site works from any subpath, such as GitHub Page
 | `#/?q=<terms>` | Search results across every stack |
 | `#/stacks/$stackId` | One stack rendered, with sidebar and table of contents |
 | `#/stacks/$stackId?view=source` | The raw markdown with line numbers |
+| `#/layers/$layerId` | One layer rendered, such as `backend` or `frontend` |
+| `#/layers/$layerId?view=source` | The raw layer markdown with line numbers |
 | `#/rules` | `SKILL.md` rendered |
 
 ## Key design decisions
@@ -67,9 +70,9 @@ stack-site/
   scripts/                  setup, start, stop, status, test, ui
   src/
     main.tsx                router setup
-    routes/                 __root, index, stacks.$stackId, rules
+    routes/                 __root, index, stacks.$stackId, layers.$layerId, rules
     features/markdown/      parser, inline parser, slugs, syntax highlighter, render components
-    features/catalog/       catalog builder, source glob, cards, nav, toc
+    features/catalog/       catalog builder, source glob, stack and layer cards, nav, toc
     features/search/        search, highlight, results
     components/SearchBox.tsx
     assets/logos/           transparent SVG language logos from devicon
