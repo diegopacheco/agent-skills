@@ -9,7 +9,7 @@ allowed-tools: [Bash, Read, AskUserQuestion]
 
 ## Git Commits
 * Never add Co-Authored-By lines to commits
-* Add the name of project: $message - make sure is concise and clear. Ideally 2-3 linex max.
+* Add the name of project: $project-$what-$message - make sure is concise and clear. Ideally 2-3 linex max. Use the words for what: feat if is a new feature, bug if is a bug fix, refactoring if is a refactoring.
 
 ## Git Push
 * Never push. Never run git push (or any variant like --force, --tags, gh repo sync).
