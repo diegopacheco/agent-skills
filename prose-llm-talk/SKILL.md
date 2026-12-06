@@ -89,3 +89,19 @@ Each case, and the test or check that proves it.
 
 ### Corner cases not covered
 Each case that will break or was never tried.
+
+## Request table
+* Every reply that finishes a task ends with this table. It is the last thing in the reply, after every summary.
+* One row for every feature, request or bug fix the user asked for in this session, not only in the last message.
+* Split a message that asked for several things into one row per thing.
+* Never drop a row. A request that is not done stays in the table with its status.
+
+| # | Feature / Request | Status | Done |
+|---|---|---|---|
+| 1 | Login form | done | yes |
+| 2 | Password reset | in progress | no |
+| 3 | Session timeout bug | blocked: needs the session store config | no |
+
+* Status uses the same words as the progress table: `not started`, `in progress`, `done`, `blocked`, `skipped`. A blocked or skipped row always says why.
+* Done is `yes` only when the work is finished and verified. Anything else is `no`.
+* Above the table print the total: `Requests done: 1/3`.

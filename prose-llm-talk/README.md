@@ -21,6 +21,7 @@ A skill that tells the agent how to talk to you: progress as x/y every 20 second
 * Simple and direct: answer first, short sentences, full file paths, no hedging, no repeating the question.
 * Banned list: words like `load-bearing`, `delve`, `leverage`, `robust` and `seamless`, each with a plain replacement, plus no double dashes, em dashes, arrows or emojis.
 * Task summary: eight fixed headings after every task, and one final summary when a request had several tasks.
+* Request table: every reply that finishes a task ends with a table of every feature or request you asked for in the session, its status and whether it is done.
 * Nothing skipped in silence: a heading with nothing to say prints `none`, so "not finished or not touched" always shows up.
 
 ## Task summary headings
@@ -76,7 +77,7 @@ Every path can be changed with an environment variable: `CLAUDE_SKILLS`, `CODEX_
 
 ## Layout
 
-- `SKILL.md`: the rules for progress, wording, banned words and the task summary
+- `SKILL.md`: the rules for progress, wording, banned words, the task summary and the request table
 - `install.sh`: installs the skill and the rule line for Claude Code, Codex, Antigravity or all
 - `uninstall.sh`: removes the skill and the rule line
 - `diagrams/architecture.svg`: the diagram above
