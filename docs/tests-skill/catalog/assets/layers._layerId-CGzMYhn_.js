@@ -1,0 +1,1 @@
+import{o as e,r as t}from"./index-6xrV5tl9.js";import{C as n}from"./source-Czo65OCo.js";var r=n();function i(){let n=t.useLoaderData(),i=t.useSearch().view??`rendered`;return(0,r.jsx)(e,{stack:n,view:i,from:`/layers/$layerId`})}export{i as component};
