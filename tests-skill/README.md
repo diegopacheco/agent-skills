@@ -2,6 +2,8 @@
 
 A skill with the rules for writing tests in any stack and any layer. Ask for tests and the agent finds the layer (frontend, backend, devops or data), the test types and the stack, reads only the files that match, and writes tests that prove real logic. It never tests the language or the framework.
 
+Catalog site: https://diegopacheco.github.io/agent-skills/tests-skill/catalog/
+
 ## How it Works
 
 1. You ask for something like `add tests to the orders service` or `write a chaos test for the payment client`.
@@ -85,4 +87,4 @@ Installs to and removes from `~/.claude/skills/tests-skill`, `~/.codex/skills/te
 - `types/<type>.md`: one file per test type
 - `stacks/<lang>.md`: test tools, commands, coverage, complexity and bad vs good tests per language
 - `install.sh`, `uninstall.sh`: install for Claude Code, Codex, Antigravity or all
-- `tests-site/`: local catalog site to browse and search the skill, not installed with it (see `tests-site/README.md`)
+- `tests-site/`: catalog site to browse and search the skill, published at https://diegopacheco.github.io/agent-skills/tests-skill/catalog/, not installed with it (see `tests-site/README.md`)
