@@ -4,7 +4,7 @@ import { buildCatalog } from "./catalog";
 const RUST = `# rust stack
 
 ## Stack
-* Rust 1.99.x
+* Rust 1.100.1
 * Tokio
 
 ## Idioms
@@ -33,7 +33,7 @@ describe("buildCatalog", () => {
   });
 
   test("tools come only from the Stack section so cards show versions, not idioms", () => {
-    expect(rust?.tools).toEqual(["Rust 1.99.x", "Tokio"]);
+    expect(rust?.tools).toEqual(["Rust 1.100.1", "Tokio"]);
   });
 
   test("samples count only the h3 entries under Bad vs Good", () => {

@@ -1,7 +1,7 @@
 # rust tests
 
 ## Stack
-* cargo-nextest 0.9.x as the test runner
+* cargo-nextest 0.9.x as the test runner (Rust 1.100.1, edition 2024)
 * proptest 1.x for property-based tests
 * insta 1.x for snapshot tests
 * testcontainers 0.28.x with testcontainers-modules 0.15.x for Postgres

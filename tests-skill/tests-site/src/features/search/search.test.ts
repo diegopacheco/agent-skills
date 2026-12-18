@@ -4,7 +4,7 @@ import { search } from "./search";
 
 const stacks = buildCatalog({
   "go.md": "# go stack\n\n## Stack\n* Go 1.26\n\n## Logging\nUse slog for logs.\n\n## Errors\nWrap errors with context.\n",
-  "rust.md": "# rust stack\n\n## Stack\n* Rust 1.99\n\n## Logging\nUse tracing for logs, tracing everywhere.\n",
+  "rust.md": "# rust stack\n\n## Stack\n* Rust 1.100.1\n\n## Logging\nUse tracing for logs, tracing everywhere.\n",
 });
 
 describe("search", () => {
