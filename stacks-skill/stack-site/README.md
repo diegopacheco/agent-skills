@@ -34,7 +34,7 @@ It is only for viewing. `install.sh` copies `SKILL.md`, `stacks/` and `layers/` 
 Built with the `ts` stack from this skill (`stacks/ts.md`).
 
 * TypeScript 7.1.2 with `strict`: typed blocks and exhaustive `switch` over discriminated unions.
-* Bun 1.4.4: installs packages, runs scripts and runs the tests with `bun test`.
+* Bun 1.5.0: installs packages, runs scripts and runs the tests with `bun test`.
 * Vite 8.3.8: dev server, reads the markdown files from the parent folder and builds the site.
 * React 19.3.1: function components with typed props.
 * TanStack Router 1.x: file-based routes with typed params and typed search (`?q=`, `?view=source`).

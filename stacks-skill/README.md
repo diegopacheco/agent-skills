@@ -19,7 +19,7 @@ A skill with a fixed set of technology stacks. Name one, such as `java stack` or
 | `java` | Java 25, Maven, Spring Boot 4.2.0, Spring Data JDBC, Postgres, HikariCP, modular code |
 | `scala` | Scala 3.10.1, sbt, Netty, Spring Boot 4.2.0, Postgres, HikariCP, proper types, modular code |
 | `kotlin` | Kotlin 2.x, Java 25, Gradle wrapper, Spring Boot 4.2.0, Postgres, HikariCP, proper types, modular code |
-| `ts` | TypeScript 7.x, Bun 2.x, Vite, React 19.3.x, TanStack 1.x (Router, Query, Table, Form), proper types, modular code |
+| `ts` | TypeScript 7.x, Bun 1.5.x, Vite, React 19.3.x, TanStack 1.x (Router, Query, Table, Form), proper types, modular code |
 | `nodejs` | Node.js 26, npm, TypeScript 7.x, Express.js, proper types, modular code |
 | `rust` (`rs`) | Rust 1.100.1 edition 2024, Tokio, async functions that return `Result`, traits, modular code, release mode for the finished app and all scripts, no debug leftovers |
 | `go` | Go 1.26.x, proper types, modular packages |

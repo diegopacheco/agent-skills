@@ -37,7 +37,7 @@ Add `?view=source` to any doc route for the raw markdown.
 
 ## Stack
 
-Built with the `ts` stack: TypeScript 7.1.2, Bun 1.4.4, Vite 8.3.8, React 19.3.1, TanStack Router 1.x. No markdown library.
+Built with the `ts` stack: TypeScript 7.1.2, Bun 1.5.0, Vite 8.3.8, React 19.3.1, TanStack Router 1.x. No markdown library.
 
 ## Scripts
 

@@ -1,7 +1,7 @@
 # ts tests
 
 ## Stack
-* Vitest 4.x with @vitest/coverage-v8 (Bun 1.4.x stays the package manager)
+* Vitest 4.x with @vitest/coverage-v8 (Bun 1.5.x stays the package manager)
 * Testing Library React 16.x with happy-dom
 * @testing-library/user-event 14.x and @testing-library/jest-dom 6.x
 * fast-check 4.x
