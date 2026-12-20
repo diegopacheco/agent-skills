@@ -88,6 +88,7 @@ Each stack file has the test tools and versions, the tool for every test type, h
 * The cheapest test that can catch the bug: a rule goes in a unit test, a SQL query goes in an integration test against the real database, a user journey goes in an e2e test. Many unit tests, fewer integration tests, few e2e tests.
 * Real dependencies for what you own, fakes for what you do not: run your own Postgres, Kafka or Redis in a container. Fake third party APIs at the HTTP level with a local stub server.
 * Hermetic: each test creates the data it needs and leaves nothing behind. Tests run in parallel and in any order.
+* Containers stop when the tests end: the test script that starts a container stops it in a `trap '...' EXIT` set right after the start, so it stops on pass, fail and Ctrl-C. Never start a test container with `--restart always` or `unless-stopped` and leave it running. After the run, `podman ps` shows no test container.
 * Exact asserts: assert the exact value, the exact error type and the exact status. `isNotNull()`, `toBeTruthy()` and `assert result` prove almost nothing.
 * Small, named test data: build data with a builder or a factory function that sets only the fields that matter for the test.
 * A bug fix starts with a failing test that reproduces the bug, then the fix turns it green.

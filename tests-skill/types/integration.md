@@ -22,6 +22,7 @@ It answers one question: does my code work with the real database, queue or HTTP
 ## Rules
 * Run the real engine in a container with the same major version as production: `postgres:18`, not H2 or SQLite.
 * Start the container once per suite and reuse it. Each test owns its rows: unique ids per test, or a transaction rolled back at the end.
+* Containers stop when the tests end: the test script that starts a container stops it in a `trap '...' EXIT` set right after the start, so it stops on pass, fail and Ctrl-C. Never start a test container with `--restart always` or `unless-stopped` and leave it running. After the run, `podman ps` shows no test container.
 * Apply the real migrations before the tests. Never create the schema by hand in the test.
 * Test the query result, not the SQL text. Insert the rows that make the edge, run the code, assert the exact rows that come back.
 * Test the down migration too: up, down, up again on an empty database.
