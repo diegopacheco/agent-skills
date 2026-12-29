@@ -45,6 +45,7 @@ A fuzz test answers one question: can any input from outside crash, hang or corr
 | `c` | libFuzzer (`-fsanitize=fuzzer,address,undefined`) | `./build/fuzz/parse_order_fuzz -max_total_time=300 fuzz/corpus/parse_order` |
 | `cpp` | Google FuzzTest `FUZZ_TEST` | `./build/fuzz/order_fuzz_test --fuzz=OrderFuzz.ParseNeverCrashes` |
 | `swift` | libFuzzer through `swiftc -sanitize=fuzzer,address` | `./build/parse-order-fuzz -max_total_time=300 fuzz/corpus/parse_order` |
+| `blood` | `blood test --fuzz` on a test that takes `(seed: u64, mut random: std.Tape)` | `blood test --fuzz 300s line_tests.blood` |
 
 Regression mode for CI, which replays the corpus and stops:
 * Jazzer: `mvn test` or `./gradlew test` without `JAZZER_FUZZ` runs every `@FuzzTest` over its saved inputs.

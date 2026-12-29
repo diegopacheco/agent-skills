@@ -30,6 +30,7 @@ describe("highlight", () => {
       c: "static int a(void) { return 0; }",
       cpp: "constexpr auto a = 1;",
       swift: "func a() async throws {}",
+      blood: "fn a() needs { std.Log } {}",
       cmake: "if(WIN32) endif()",
     };
     for (const [lang, code] of Object.entries(samples)) {

@@ -11,8 +11,8 @@ describe("SKILL.md links", () => {
     expect(missing).toEqual([]);
   });
 
-  test("SKILL.md links 4 layers, 11 types and 11 stacks so no file is unreachable", () => {
+  test("SKILL.md links 4 layers, 11 types and 12 stacks so no file is unreachable", () => {
     const count = (dir: string) => new Set(links.filter((l) => l.startsWith(dir))).size;
-    expect([count("layers/"), count("types/"), count("stacks/")]).toEqual([4, 11, 11]);
+    expect([count("layers/"), count("types/"), count("stacks/")]).toEqual([4, 11, 12]);
   });
 });

@@ -43,6 +43,7 @@ The same stacks as `stacks-skill`.
 | `c` | CTest, libFuzzer, Mull | gcovr | arborist |
 | `cpp` | GoogleTest 1.17.x, FuzzTest, Mull | gcovr | arborist |
 | `swift` | Swift Testing, XCUITest, swift-snapshot-testing, Muter | llvm-cov | arborist |
+| `blood` | `blood test`, `verify`, `std.sim`, `blood test --fuzz` | none yet | `blood map --hotspots` |
 
 Shared by every stack: Schemathesis for contract tests against `openapi.yml`, k6 for stress, Toxiproxy and Chaos Mesh for chaos, Playwright for web e2e and css visual tests.
 
@@ -52,7 +53,7 @@ Shared by every stack: Schemathesis for contract tests against `openapi.yml`, k6
 * Layer and type matrix: which types are core, worth adding, rare or never for frontend, backend, devops and data.
 * 15 principles, 10 dos and 16 don'ts, each with a bad and a good test in one of the 11 languages.
 * Don't test the language or the framework: no tests for `java.util`, Hibernate, Spring wiring, Jackson, React props, serde, Tokio, Python `dict` or Go `strings`.
-* Coverage gates: line 80% and branch 70% as two separate gates in every stack. Where a tool prints one number, the script reads its JSON.
+* Coverage gates: line 80% and branch 70% as two separate gates in every stack except `blood`, which has no coverage tool yet. Where a tool prints one number, the script reads its JSON.
 * Complexity gate: cyclomatic complexity 15 per function, test code included. Rust based tools first: ruff, oxlint and arborist.
 * One script per test type, all called by `test-all.sh`, and a run with 0 tests fails.
 * Rust based tools when one does the job: uv, ty, ruff, oxlint, cargo-nextest, arborist.

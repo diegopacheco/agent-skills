@@ -1,0 +1,1 @@
+import{a as e,o as t}from"./index-DaCycdaI.js";import{C as n,a as r}from"./source-DGijefWc.js";var i=n();function a(){let n=e.useSearch().view??`rendered`;return(0,i.jsx)(t,{stack:r,view:n,from:`/principles`})}export{a as component};

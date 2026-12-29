@@ -1,0 +1,1 @@
+import{o as e,t}from"./index-DaCycdaI.js";import{C as n}from"./source-DGijefWc.js";var r=n();function i(){let n=t.useLoaderData(),i=t.useSearch().view??`rendered`;return(0,r.jsx)(e,{stack:n,view:i,from:`/types/$typeId`})}export{i as component};

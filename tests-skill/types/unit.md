@@ -47,6 +47,7 @@ A unit test answers one question: does this rule give the right answer for this 
 | `c` | CTest with plain test executables | `ctest --preset release -L unit` |
 | `cpp` | GoogleTest 1.17.x through CTest | `ctest --preset release -L unit` |
 | `swift` | Swift Testing (`import Testing`) | `swift test` |
+| `blood` | `blood test` | `blood test --skip-tag integration --skip-tag chaos` |
 
 Devops units use bats-core 1.x (`bats test/unit`) for bash and `tofu test` for OpenTofu modules.
 

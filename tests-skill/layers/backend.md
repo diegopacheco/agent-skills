@@ -40,7 +40,7 @@ Load this file with the stack file when the code under test is a REST API, a ser
 * A handler over the gate mixes validation, rules and mapping. Split it into parse, decide and respond. A long `switch` on status becomes a lookup table.
 
 ## Tools
-* Unit, integration, property-based, fuzz and mutation: the tools in the stack file (JUnit 6.1.x, Kotest 6.1.x, ScalaTest 3.2.20, Vitest 4.x, node:test, cargo-nextest, Go `testing`, pytest 9.x, CTest, GoogleTest 1.17.x, Swift Testing).
+* Unit, integration, property-based, fuzz and mutation: the tools in the stack file (JUnit 6.1.x, Kotest 6.1.x, ScalaTest 3.2.20, Vitest 4.x, node:test, cargo-nextest, Go `testing`, pytest 9.x, CTest, GoogleTest 1.17.x, Swift Testing, `blood test`).
 * Real dependencies: Testcontainers for the stack, with the same Postgres major version as production.
 * Contract: Schemathesis 4.x in podman, reading the same `openapi.yml` that Redocly lints:
 

@@ -47,6 +47,7 @@ Schemathesis is the same for every stack, the service is started the stack way f
 | `c` | Schemathesis 4.x in podman | `./build/release/app`, then `./test-contract.sh` |
 | `cpp` | Schemathesis 4.x in podman | `./build/release/app`, then `./test-contract.sh` |
 | `swift` | the app is a consumer: Pact only when another team owns the API, check with the PactSwift README for the current version | `swift test --filter ContractTests` |
+| `blood` | Schemathesis 4.x in podman | `./bin/app`, then `./test-contract.sh` |
 
 The shared run:
 ```bash

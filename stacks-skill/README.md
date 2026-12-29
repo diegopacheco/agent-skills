@@ -27,6 +27,7 @@ A skill with a fixed set of technology stacks. Name one, such as `java stack` or
 | `c` | C23, Clang 23.x or GCC 16.x, CMake 4.4.x presets, Ninja, libcurl, libpq, CTest, sanitizers, release builds |
 | `cpp` (`c++`) | C++26, Clang 23.x or GCC 16.x, CMake 4.4.x presets, Ninja, cpp-httplib, nlohmann/json, libpqxx, GoogleTest, `std::expected`, RAII, release builds |
 | `swift` | Swift 6.4, Swift 6 language mode, Xcode 27.x, SwiftUI, Observation, SwiftData, URLSession async/await, os Logger, Swift Testing, release builds |
+| `blood` | Blood 0.0.26 pinned, `http`, `sql` with SQLite, `log`, `verify`, services and layers, `blood check` and `blood lint`, release builds. Pre-alpha: breaks between releases |
 
 ## Features
 

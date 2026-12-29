@@ -20,7 +20,7 @@ The mutation score is killed mutants divided by all mutants. Coverage says a lin
 * To chase a 100% score. Some mutants are equivalent: the change does not change behaviour. Mark them and move on.
 
 ## Rules
-* Gate: mutation score at least 70% on the modules you changed. The tool fails the build under the gate. Never lower it to get green.
+* Gate: mutation score at least 70% on the modules you changed. The tool fails the build under the gate. Never lower it to get green. `blood` has no tool yet, so it has no gate.
 * Read every surviving mutant. For each one, add a test that kills it, or write down why it is equivalent.
 * A test that kills a mutant asserts the exact value at the edge: the limit, the limit plus one, zero, the rounding cent.
 * Mutate production code only. Never mutate the tests, the test fixtures or generated code.
@@ -44,6 +44,7 @@ The mutation score is killed mutants divided by all mutants. Coverage says a lin
 | `c` | Mull (compiler plugin plus `mull-runner`) | build with `-fpass-plugin=<mull-ir-frontend for your LLVM>`, then `mull-runner build/release/tests/order_test` |
 | `cpp` | Mull with the GoogleTest binary | build with `-fpass-plugin=<mull-ir-frontend for your LLVM>`, then `mull-runner build/release/tests/order_test` |
 | `swift` | Muter with `muter.conf.yml` (`muter init` writes it) | `muter`, check the flags with `--help` |
+| `blood` | none reads Blood 0.0.26 | break the changed line by hand and run `blood test`, see [stacks/blood.md](../stacks/blood.md) |
 
 Tool notes:
 * The Stryker `command` runner has no per test coverage, so it runs the whole `node --test` suite for every mutant. Keep `mutate` to the changed folders.

@@ -48,6 +48,7 @@ Every web and HTTP stack writes its e2e tests in TypeScript with Playwright 1.x 
 | `c` | Playwright 1.x `request` fixture for an HTTP service, bats-core 1.x for a CLI | `npx playwright test` in `e2e/` |
 | `cpp` | Playwright 1.x `request` fixture for an HTTP service, bats-core 1.x for a CLI | `npx playwright test` in `e2e/` |
 | `swift` | XCUITest | `xcodebuild test -scheme AppUITests -destination "platform=iOS Simulator,name=iPhone 17"` |
+| `blood` | Playwright 1.x `request` fixture against the running service | `npx playwright test` in `e2e/` |
 
 Use a simulator name that `xcrun simctl list devices` shows on the machine.
 

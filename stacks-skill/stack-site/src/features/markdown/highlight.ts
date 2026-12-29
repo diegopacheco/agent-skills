@@ -99,6 +99,14 @@ const grammars: Readonly<Record<string, Grammar>> = {
     ),
     literals: words("true false nil self Self super"),
   },
+  blood: {
+    comment: C_COMMENT,
+    string: [TRIPLE, DOUBLE, CHAR].join("|"),
+    keywords: words(
+      "all as assert break bundle catch const continue defer else ensures enum errdefer fail fails fn for fork from if impl in is layer let linear loop match move mut namespace needs priv provide pub race requires return scope service shareable struct test trait try type view where while",
+    ),
+    literals: words("true false self Self None Some Ok Err"),
+  },
   ts: { comment: C_COMMENT, string: [DOUBLE, SINGLE, BACKTICK].join("|"), keywords: TS_KEYWORDS, literals: TS_LITERALS },
   bash: {
     comment: String.raw`(?<![\w$\{])#[^\n]*`,

@@ -46,6 +46,7 @@ Toxiproxy 2.x for every stack locally, run in podman. Chaos Mesh 2.x for Kuberne
 | `c` | Toxiproxy 2.x in podman, `toxiproxy-cli` from the test | `ctest --preset release -L chaos` |
 | `cpp` | Toxiproxy 2.x in podman, `toxiproxy-cli` from the test | `ctest --preset release -L chaos` |
 | `swift` | Toxiproxy 2.x in front of the backend, XCUITest drives the app | `xcodebuild test -scheme ShopUITests -configuration Release -only-testing:ShopUITests/ChaosTests` |
+| `blood` | `std.sim` for disk faults and `http.Client.Stub` for partner faults, Toxiproxy 2.x in podman for the running service | `blood test --tag chaos` |
 
 ## Bad vs Good
 

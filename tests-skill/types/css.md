@@ -49,6 +49,7 @@ Web pages are tested with Playwright 1.x from `e2e/visual/` no matter what serve
 | `c` | Playwright 1.x, only when the service renders HTML pages | `npx playwright test e2e/visual` |
 | `cpp` | Playwright 1.x, only when the service renders HTML pages | `npx playwright test e2e/visual` |
 | `swift` | swift-snapshot-testing 1.x `.image` strategy on SwiftUI views | `swift test --filter VisualTests` |
+| `blood` | Playwright 1.x, only when the service renders HTML pages | `npx playwright test e2e/visual` |
 
 Update baselines with `bunx playwright test e2e/visual --update-snapshots` inside the same container image that CI uses.
 

@@ -46,6 +46,7 @@ It answers one question: does my code work with the real database, queue or HTTP
 | `c` | CTest executables with libpq against podman Postgres | `ctest --preset release -L integration` |
 | `cpp` | GoogleTest 1.17.x with libpqxx against podman Postgres | `ctest --preset release -L integration` |
 | `swift` | Swift Testing with a SwiftData store on disk and a local stub server | `swift test --filter IntegrationTests` |
+| `blood` | `blood test` with `sql.sqlite.Memory` and `http.Call.Loopback` | `blood test --tag integration` |
 
 For `c` and `cpp` the script starts Postgres first with `podman run -d --rm -p 55432:5432 -e POSTGRES_PASSWORD=test postgres:18` and waits for `pg_isready` before CTest runs.
 

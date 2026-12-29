@@ -45,6 +45,7 @@ It answers one question: did this big output change when I did not mean it to?
 | `c` | golden files compared by the test executable | `ctest --preset release -L unit` |
 | `cpp` | golden files with GoogleTest 1.17.x | `ctest --preset release -L unit` |
 | `swift` | swift-snapshot-testing 1.x with `.dump` or `.json` strategies | `swift test`, record with the `.snapshots(record: .all)` trait |
+| `blood` | `assert` against a literal string in the test | `blood test` |
 
 The Java, Kotlin and Scala `golden.update` property is read by your own golden file helper, it is not a tool flag. Gradle and a forked sbt do not pass `-D` to the test JVM on their own: forward it with `systemProperty` in the Gradle `test` task and with `Test / javaOptions` in sbt. insta needs its `json` and `redactions` features for the Rust sample below.
 

@@ -52,6 +52,7 @@ k6 1.x for every stack. k6 runs TypeScript scripts as they are, with no build st
 | `c` | k6 1.x | `./build/release/app`, then `k6 run -e BASE_URL=http://localhost:8080 stress/checkout.ts` |
 | `cpp` | k6 1.x | `./build/release/app`, then `k6 run -e BASE_URL=http://localhost:8080 stress/checkout.ts` |
 | `swift` | k6 1.x against the backend the app calls | `swift run -c release` for a Swift server, then `k6 run -e BASE_URL=http://localhost:8080 stress/checkout.ts` |
+| `blood` | k6 1.x | `./bin/app`, then `k6 run -e BASE_URL=http://localhost:8080 stress/checkout.ts` |
 
 ## Bad vs Good
 

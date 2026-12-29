@@ -1,1 +1,0 @@
-import{a as e,o as t}from"./index-6xrV5tl9.js";import{C as n,a as r}from"./source-Czo65OCo.js";var i=n();function a(){let n=e.useSearch().view??`rendered`;return(0,i.jsx)(t,{stack:r,view:n,from:`/principles`})}export{a as component};

@@ -1,6 +1,6 @@
 ---
 name: tests-skill
-description: Test rules for every layer, test type and stack. Picks the layer (frontend, backend, devops, data), the test types (unit, integration, e2e, contract, property-based, snapshot, css, fuzz, stress, chaos, mutation) and the stack (java, scala, kotlin, ts, nodejs, rust, go, python, c, cpp, swift), then writes tests that prove real logic and never test the language or the framework. Use when the user asks to write, add, plan, review or fix tests, names a test type such as "unit test", "integration test", "e2e", "contract test", "property based", "snapshot", "css test", "fuzz", "stress test", "chaos test" or "mutation test", or says "tests skill", "tests-skill" or "test skill".
+description: Test rules for every layer, test type and stack. Picks the layer (frontend, backend, devops, data), the test types (unit, integration, e2e, contract, property-based, snapshot, css, fuzz, stress, chaos, mutation) and the stack (java, scala, kotlin, ts, nodejs, rust, go, python, c, cpp, swift, blood), then writes tests that prove real logic and never test the language or the framework. Use when the user asks to write, add, plan, review or fix tests, names a test type such as "unit test", "integration test", "e2e", "contract test", "property based", "snapshot", "css test", "fuzz", "stress test", "chaos test" or "mutation test", or says "tests skill", "tests-skill" or "test skill".
 allowed-tools: [Bash, Read, Write, Edit, AskUserQuestion]
 ---
 
@@ -9,9 +9,9 @@ Every test has three coordinates. Find all three before writing a test.
 
 1. Layer: the part of the system the code under test lives in. `frontend`, `backend`, `devops` or `data`.
 2. Type: the question the test answers. `unit`, `integration`, `e2e`, `contract`, `property-based`, `snapshot`, `css`, `fuzz`, `stress`, `chaos` or `mutation`.
-3. Stack: the language and its tools. `java`, `scala`, `kotlin`, `ts`, `nodejs`, `rust`, `go`, `python`, `c`, `cpp` or `swift`. The names and aliases are the same as in `stacks-skill`: `typescript`, `react`, `bun` mean `ts`. `node`, `express` mean `nodejs`. `golang` means `go`. `py` means `python`. `kt` means `kotlin`. `rs` means `rust`. `c++`, `cxx` mean `cpp`. `ios`, `swiftui` mean `swift`.
+3. Stack: the language and its tools. `java`, `scala`, `kotlin`, `ts`, `nodejs`, `rust`, `go`, `python`, `c`, `cpp`, `swift` or `blood`. The names and aliases are the same as in `stacks-skill`: `typescript`, `react`, `bun` mean `ts`. `node`, `express` mean `nodejs`. `golang` means `go`. `py` means `python`. `kt` means `kotlin`. `rs` means `rust`. `c++`, `cxx` mean `cpp`. `ios`, `swiftui` mean `swift`. `blood-lang`, `bloodlang` mean `blood`.
 
-* Read the stack from the build files when the project exists (`pom.xml`, `build.sbt`, `build.gradle.kts`, `package.json`, `Cargo.toml`, `go.mod`, `pyproject.toml`, `CMakeLists.txt`, `Package.swift`). Ask only when the code does not tell you.
+* Read the stack from the build files when the project exists (`pom.xml`, `build.sbt`, `build.gradle.kts`, `package.json`, `Cargo.toml`, `go.mod`, `pyproject.toml`, `CMakeLists.txt`, `Package.swift`, `package.blood`). Ask only when the code does not tell you.
 * When the user asks for "tests" with no type, pick the types from the matrix below for the layer, cheapest first.
 * If the layer, the type or the stack is unclear, ask the user with AskUserQuestion and show the options. Never guess.
 * Use the test tools listed in the stack file. Do not add a test library outside that list unless the user asks.
@@ -58,6 +58,7 @@ Read this file first, then [principles.md](principles.md) for the bad vs good co
 | `c` | [stacks/c.md](stacks/c.md) |
 | `cpp` | [stacks/cpp.md](stacks/cpp.md) |
 | `swift` | [stacks/swift.md](stacks/swift.md) |
+| `blood` | [stacks/blood.md](stacks/blood.md) |
 
 Each stack file has the test tools and versions, the tool for every test type, how to run each type, what not to test in that language and bad vs good test samples. Write tests that look like the good samples.
 
@@ -127,7 +128,7 @@ Each stack file has the test tools and versions, the tool for every test type, h
 * Don't chase 100% coverage with tests that assert nothing.
 
 ## Coverage
-Every stack measures line and branch coverage on every build, in every layer. Coverage shows what is untested, it does not show what is tested well.
+Every stack except `blood` measures line and branch coverage on every build, in every layer. Coverage shows what is untested, it does not show what is tested well.
 
 * Gate: line coverage at least 80% and branch coverage at least 70%. Below the gate the build fails, the same as a failing test.
 * Measure the code you wrote: leave out generated code, `main` and bootstrap, migrations and records or DTOs with no logic. Write each exclusion in the coverage config with the reason in the commit message.
@@ -149,6 +150,7 @@ Every stack measures line and branch coverage on every build, in every layer. Co
 | `c` | gcovr 8.x | build with `--coverage`, run CTest, then `gcovr --fail-under-line 80 --fail-under-branch 70` |
 | `cpp` | gcovr 8.x | build with `--coverage`, run CTest, then `gcovr --fail-under-line 80 --fail-under-branch 70` |
 | `swift` | llvm-cov from the toolchain | `swift test --enable-code-coverage`, then `llvm-cov report`. Swift reports branch coverage as 0, so region coverage at 70% is the branch gate and lines at 80% |
+| `blood` | none in Blood 0.0.26 | no coverage gate. Tell the user, and use the three checks in [stacks/blood.md](stacks/blood.md) in its place |
 
 | Layer | What coverage means there |
 |---|---|
@@ -171,6 +173,7 @@ Cyclomatic complexity counts the paths through a function. More paths need more 
 | `ts` | oxlint (Rust) | `bunx oxlint -c .oxlintrc.json` with `"complexity": ["error", { "max": 15 }]` in the config |
 | `nodejs` | oxlint (Rust) | `npx oxlint -c .oxlintrc.json` with `"complexity": ["error", { "max": 15 }]` in the config |
 | `java`, `kotlin`, `go`, `rust`, `c`, `cpp`, `swift` | arborist-cli 0.2.x (Rust, binary `arborist`) | the command below prints every function over the gate, and the script fails when it prints anything |
+| `blood` | `blood map --hotspots` | the script in [stacks/blood.md](stacks/blood.md) reads its JSON and fails above 15. arborist does not read Blood |
 | `scala` | lizard | `uvx lizard -C 15 -w src/main/scala`. No Rust based tool reads Scala |
 
 The arborist gate. Its `--threshold` flag gates cognitive complexity, not cyclomatic, so read the JSON instead:

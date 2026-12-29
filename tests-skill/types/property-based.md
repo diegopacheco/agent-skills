@@ -45,6 +45,7 @@ You write the rule once. The tool finds the edge cases you did not think of: the
 | `c` | a seeded random loop in a plain CTest executable | `ctest --preset release` |
 | `cpp` | Google FuzzTest `FUZZ_TEST` with domains, run as a unit test | `ctest --preset release` |
 | `swift` | Swift Testing `@Test(arguments:)` with a seeded generator | `swift test -c release` |
+| `blood` | `verify.property` from Blood's own `verify` package | `blood test` |
 
 jqwik 1.10.x does not state JUnit 6 support yet. Check that the test count from `mvn test` includes the jqwik properties. If the jqwik engine is not found, stop and tell the user.
 
