@@ -13,7 +13,7 @@ Agents write more code than a person can review. Reviewing everything does not s
 1. **Sample**: every commit touching a risky path, plus about 1 in N of the rest.
 2. **Adversarial**: a fresh agent attacks each sampled commit. A finding counts only when a command fails because of it.
 3. **Pareto**: findings are grouped into classes and ranked by total damage. At most 3 classes are picked.
-4. **Correct**: with human approval, each picked class is made impossible through architecture, types, a lint or a test. The check must fail on the saved bad code.
+4. **Correct**: each picked class is made impossible through architecture, types, a lint or a test. The check must fail on the saved bad code.
 5. The next round samples only new commits. A class that comes back is marked `fix-the-check`.
 
 ## Architecture
@@ -27,7 +27,7 @@ Agents write more code than a person can review. Reviewing everything does not s
 * **Proof gate**: a finding whose proof passes, or cannot run, is dropped.
 * **Damage ranking**: 1 annoying, 3 wrong result, 9 money, data or security. Two money bugs beat ten typos.
 * **Check gate**: a check that misses one past mistake, or fails for another reason, is refused.
-* **Human approval**: a person approves rules, not every line of code. This is an instruction in `SKILL.md`, the script does not enforce it.
+* **No approval step**: the agent runs the whole round alone. The proof gate and the check gate decide what is kept, and the reply lists every check added.
 
 ## Stack
 
