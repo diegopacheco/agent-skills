@@ -1,0 +1,14 @@
+diff --git a/src/store.mjs b/src/store.mjs
+index 3514865..faef9a0 100644
+--- a/src/store.mjs
++++ b/src/store.mjs
+@@ -15,8 +15,7 @@ export function add(name, amount) {
+ }
+ 
+ export function remove(id) {
+-  const chosen = expenses.find((expense) => expense.id === id);
+-  const kept = expenses.filter((expense) => expense.name !== chosen?.name);
++  const kept = expenses.filter((expense) => expense.id !== id);
+   expenses.splice(0, expenses.length, ...kept);
+   save();
+ }

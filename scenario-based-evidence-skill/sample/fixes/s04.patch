@@ -1,0 +1,15 @@
+diff --git a/src/page.mjs b/src/page.mjs
+index ae8d83d..0e382ac 100644
+--- a/src/page.mjs
++++ b/src/page.mjs
+@@ -17,7 +17,9 @@ li span { flex: 1; }
+ .total { display: flex; justify-content: space-between; font-size: 22px; font-weight: 650; }
+ `;
+ 
+-const row = ({ id, name, amount }) => `<li><span>${name}</span><b>${show(amount)}</b><form method="post" action="/remove/${id}"><button>Remove</button></form></li>`;
++const escapeHtml = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
++
++const row = ({ id, name, amount }) => `<li><span>${escapeHtml(name)}</span><b>${show(amount)}</b><form method="post" action="/remove/${id}"><button>Remove</button></form></li>`;
+ 
+ export function render(expenses) {
+   return `<!doctype html>

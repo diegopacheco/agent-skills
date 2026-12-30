@@ -1,0 +1,11 @@
+diff --git a/src/money.mjs b/src/money.mjs
+index 2911ff4..967ed8d 100644
+--- a/src/money.mjs
++++ b/src/money.mjs
+@@ -7,5 +7,5 @@ export function totalOf(expenses) {
+ }
+ 
+ export function show(amount) {
+-  return `$${amount}`;
++  return `$${amount.toFixed(2)}`;
+ }
